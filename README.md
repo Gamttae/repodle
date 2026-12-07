@@ -19,7 +19,7 @@ repodle 2026-12-07 3/6
 🟩🟩🟩🟩🟩
 ```
 
-Interactive play shows a `guess 1/6> ` prompt before each guess. `[X]` is the right letter in the right place, `(X)` is a letter that is in the word elsewhere. Colors are used instead when the terminal is a TTY. A lost game shows six rows and `X/6`.
+Interactive play shows a `guess 1/6> ` prompt before each guess. `[X]` is the right letter in the right place, `(X)` is a letter that is in the word elsewhere. Colors are used instead when the terminal is a TTY. If all six tries are used, the game is lost and shows six rows and `X/6`. Quitting earlier (for example `--no-prompt` with fewer guesses) shows only the rows played and also `X/6`.
 
 If you run out of tries, the answer is shown with the first commit that used it.
 
