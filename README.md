@@ -4,26 +4,22 @@ A daily Wordle for your repo. The only legal guesses, and the answers, are the 5
 
 Python 3.11+, standard library only, works offline, needs `git` on PATH.
 
+Real run on a full clone of psf/requests (HEAD `76dfda3d`, 631 words in the pool):
+
 ```
-$ python3 scripts/repodle.py path/to/repo --share
+$ python3 scripts/repodle.py . --no-prompt --share --date 2026-12-07 --guess about --guess merge --guess makes
 repodle 2026-12-07: guess the 5-letter word from this repo's commit messages (631 words in the pool).
-> about
 (A) B  O  U  T
-> merge
 [M](E) R  G  E
-> fixes
- F  I  X [E][S]
-...
-```
-
-`[X]` is the right letter in the right place, `(X)` is a letter that is in the word elsewhere. Colors are used when the terminal supports them. With `--share` you get an emoji grid:
-
-```
-repodle 2026-12-07 X/6
+[M][A][K][E][S]
+Solved in 3 of 6.
+repodle 2026-12-07 3/6
 🟨⬛⬛⬛⬛
 🟩🟨⬛⬛⬛
-⬛⬛⬛🟩🟩
+🟩🟩🟩🟩🟩
 ```
+
+Interactive play shows a `guess 1/6> ` prompt before each guess. `[X]` is the right letter in the right place, `(X)` is a letter that is in the word elsewhere. Colors are used instead when the terminal is a TTY. A lost game shows six rows and `X/6`.
 
 If you run out of tries, the answer is shown with the first commit that used it.
 
@@ -52,7 +48,7 @@ Scoring follows the usual Wordle rule for repeated letters: greens first, then y
 
 ## Prior art
 
-I searched GitHub and the web on 2026-12-07 for a Wordle that uses a repo's commit vocabulary and found none. Related, but different: `gauthordle` (guess the author) and many generic terminal Wordle clones with fixed dictionaries. I may have missed one.
+I searched GitHub and the web on 2026-12-07 for a Wordle that uses a repo's commit vocabulary and found none. Related, but different: `gauthordle` (guess the author), `jsomers/git-game` ("the git committer guessing game") and many generic terminal Wordle clones with fixed dictionaries. I may have missed one.
 
 ## Tests
 
