@@ -144,6 +144,20 @@ class Cli(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("need 30", err)
 
+    def test_empty_pool_with_zero_min_words_is_an_error_not_a_crash(self):
+        d = make_repo(["a b c"])
+        code, _, err = self.run_main([d, "--min-words", "0", "--no-prompt"])
+        self.assertEqual(code, 2)
+        self.assertIn("need 1", err)
+
+    def test_shallow_warning_shown_even_when_pool_is_too_small(self):
+        d = make_repo()
+        c = tempfile.mkdtemp()
+        subprocess.run(["git", "clone", "-q", "--depth", "1", "file://" + d, c + "/x"], check=True, capture_output=True)
+        code, _, err = self.run_main([c + "/x", "--no-prompt"])
+        self.assertEqual(code, 2)
+        self.assertIn("shallow clone", err)
+
     def test_bad_date(self):
         d = make_repo()
         code, _, err = self.run_main([d, "--date", "yesterday", "--no-prompt"])
