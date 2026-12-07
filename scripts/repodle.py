@@ -141,16 +141,16 @@ def main(argv=None):
     except RuntimeError as e:
         print("error: %s" % e, file=sys.stderr)
         return 2
-    vocab = vocabulary(commits, a.length)
-    if len(vocab) < a.min_words:
-        print("error: only %d distinct %d-letter words in the commit messages (need %d). Try --len 4 or --len 6, or --min-words."
-              % (len(vocab), a.length, a.min_words), file=sys.stderr)
-        return 2
     try:
         if git(a.repo, "rev-parse", "--is-shallow-repository").strip() == "true":
             print("note: shallow clone. The pool and the daily word differ from a full clone, so teammates will not match.", file=sys.stderr)
     except RuntimeError:
         pass
+    vocab = vocabulary(commits, a.length)
+    if len(vocab) < max(a.min_words, 1):
+        print("error: only %d distinct %d-letter words in the commit messages (need %d). Try --len 4 or --len 6, or --min-words."
+              % (len(vocab), a.length, max(a.min_words, 1)), file=sys.stderr)
+        return 2
     answer = pick_answer(vocab, root, day)
     color = sys.stdout.isatty()
     print("repodle %s: guess the %d-letter word from this repo's commit messages (%d words in the pool)." % (day, a.length, len(vocab)))
