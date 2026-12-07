@@ -1,0 +1,13 @@
+[project]
+name = "repodle"
+version = "0.1.0"
+description = "A daily Wordle where the dictionary is your repo's commit-message words"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[project.scripts]
+repodle = "repodle:cli"
+
+[tool.setuptools]
+package-dir = { "" = "scripts" }
+py-modules = ["repodle"]
